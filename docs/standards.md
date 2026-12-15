@@ -11,6 +11,8 @@ Plain-language notes, checked against the primary sources linked below (December
 - **Audience:** who a token is for. `aud`. A service must refuse tokens not meant for it.
 - **Token passthrough:** forwarding a token received from one party to another service unchanged. app2.
 - **Confused deputy:** a privileged service tricked into using its own power for someone who lacks it. app1.
+- **Policy decision point (PDP):** the service that decides whether a request is allowed, by evaluating policy (NIST SP 800-162).
+- **Policy enforcement point (PEP):** the app, front door or gateway that asks the PDP and then allows or refuses the request.
 
 ## OAuth 2.0 Token Exchange, RFC 8693
 
@@ -35,3 +37,9 @@ Plain-language notes, checked against the primary sources linked below (December
 ## Resource Indicators, RFC 8707
 
 <https://www.rfc-editor.org/rfc/rfc8707.html>: lets a client name the target service so the token can be bound to it. Keycloak's token exchange uses `audience` instead (see [keycloak.md](keycloak.md)).
+
+## Policy decisions
+
+- **Terms:** NIST SP 800-162 (attribute-based access control) defines the PDP as the part that "computes access decisions by evaluating the applicable digital policies and metapolicies"; <https://csrc.nist.gov/glossary/term/pdp>. NIST SP 800-207 (zero trust) uses the same PDP and PEP split.
+- **OpenID AuthZEN Authorization API 1.0:** <https://openid.net/specs/authorization-api-1_0.html>, approved as a Final Specification in January 2026. A PEP sends the PDP a `subject`, an `action`, a `resource` and optional `context`, by default as a POST to `/access/v1/evaluation`, and gets back `decision: true` or `false`, optionally with reasons. For an agent's call, send the person as the subject and name the acting agent in the subject's properties or the context, so the PDP can decide on both.
+- **Why it matters here:** a token proves who is asking; the PDP decides whether this call is allowed. Apps, front doors (app4) and gateways (app5, File Share Gateway) enforce; one PDP holds the rules and logs each decision.

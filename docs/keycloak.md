@@ -1,6 +1,6 @@
 # Keycloak reference configuration
 
-Keycloak is the reference identity provider because it is what the work environment runs. Facts
+Keycloak is the reference identity provider because it is what the work environment runs. The patterns themselves are vendor neutral: any identity provider (IdP) that supports the same standards, RFC 8693 token exchange above all, can play this part, so check these features in the one you run. Facts
 below are from Keycloak's token exchange guide, <https://www.keycloak.org/securing-apps/token-exchange>,
 read December 2026. Check it against the version you run.
 

@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
     subgraph Tiers["Where each app starts"]
-      T1[Has Keycloak OAuth,<br/>no agent tokens] -->|app2, app3| X[Exchange per hop]
+      T1[Has OAuth via the IdP,<br/>no agent tokens] -->|app2, app3| X[Exchange per hop]
       T2[No OAuth at all] -->|app4| F[Identity-aware front door] --> X
       T3[No clean path:<br/>SMB file shares] -->|app5| G[Policy gateway] --> X
     end
@@ -19,6 +19,8 @@ flowchart LR
       A2[Person] --> B2[Agent] -->|exchange per hop| I[Identity provider]
       I -->|token for this tool only:<br/>person + agent, narrow scope| B2
       B2 --> C2[Tool]
+      C2 -->|may Alice's agent do this?| P[Policy decision point]
+      P -->|permit| C2
       C2 -.->|log: Alice via research agent| D2[(Audit)]
     end
 ```
@@ -41,6 +43,6 @@ tag reading "THIS TOOL ONLY". The ticket goes to the server. The logbook beside 
 "ALICE VIA AGENT" with a green check mark.
 
 Along the bottom, three short lanes leading into the "MODERN" half, each with a small icon and a label in
-clear block letters: a key-card reader labelled "HAS KEYCLOAK", an old door labelled "NO OAUTH", and a stone
+clear block letters: a key-card reader labelled "HAS OAUTH", an old door labelled "NO OAUTH", and a stone
 vault labelled "FILE SHARES". Each lane ends at the shield, showing all three reaching the same modern flow.
 No other text. Keep all lettering large, sharp and spelled exactly as given.

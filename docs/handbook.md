@@ -3,8 +3,8 @@
 ## Five minutes
 - **The banner** shows how far along the journey we are. Each stage lists the cards it needs and the maturity they must reach; the first stage not yet met is where we are. **Next best bets** are the biggest gaps holding up the current stage.
 - **The five rings** are the columns on the Wall:
-  - **Foundations:** sign-in, audience checks, keys, audit and the app inventory that everything else rests on.
-  - **Keycloak OAuth apps:** apps that already use Keycloak but give agents no agent-sized tokens.
+  - **Foundations:** sign-in, audience checks, keys, the policy decision point, audit and the app inventory that everything else rests on.
+  - **OAuth apps via your IdP:** apps that already sign people in through the identity provider (Keycloak is the reference) but give agents no agent-sized tokens.
   - **Apps with no OAuth:** apps with their own users and a shared bot key.
   - **No clean path:** SMB/DFS file shares and other systems that take one service login.
   - **Other networks:** clients in separate identity realms.

@@ -18,7 +18,7 @@ body:
     attributes:
       label: Which tier is the target system?
       options:
-        - "1: already uses Keycloak OAuth"
+        - "1: already uses OAuth through the identity provider"
         - "2: no OAuth at all"
         - "3: no clean path (SMB file shares and the like)"
         - Not sure

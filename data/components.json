@@ -15,8 +15,8 @@
       "color": "#cfe0ff"
     },
     {
-      "id": "keycloak-apps",
-      "label": "Keycloak OAuth apps",
+      "id": "idp-oauth-apps",
+      "label": "OAuth apps via your IdP",
       "tagline": "Exchange a small token per hop",
       "color": "#2de2e6"
     },
@@ -41,6 +41,7 @@
   ],
   "groups": {
     "basics": "Basics",
+    "policy": "Policy decisions",
     "tokens": "Tokens",
     "agents": "Agents and consent",
     "entry": "Front doors",
@@ -125,7 +126,7 @@
         "technique/identity-inventory"
       ],
       "maturity": 0,
-      "description": "A list of the systems agents need, each sorted into a tier: Keycloak OAuth, no OAuth, or no clean path.",
+      "description": "A list of the systems agents need, each sorted into a tier: OAuth through the identity provider (IdP), no OAuth, or no clean path.",
       "expressions": [],
       "requires": [
         "Each system has an owner and a tier",
@@ -164,15 +165,49 @@
       ]
     },
     {
+      "id": "policy-decision-point",
+      "label": "Policy decision point (PDP)",
+      "ring": "foundations",
+      "group": "policy",
+      "tags": [
+        "technique/policy-decision-point"
+      ],
+      "maturity": 0,
+      "description": "One service answers 'may this person, through this agent, do this action on this resource?' Apps and gateways are the enforcement points (PEPs): they ask, then allow or refuse. A token says who is asking; the PDP decides whether the call is allowed.",
+      "expressions": [
+        {
+          "name": "(sample) app5: gateway for a file share",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app5-legacy-gateway",
+          "owner": "This repo",
+          "note": "The gateway enforces and decides in one place; a separate PDP is not built yet."
+        },
+        {
+          "name": "File Share Gateway",
+          "url": "https://github.com/dstaulcu/file-share-gateway",
+          "owner": "Dave",
+          "note": "Includes a PDP as one of its parts, separate from the gateway that enforces its decisions."
+        }
+      ],
+      "requires": [
+        "Every enforcement point sends the person, the agent, the action and the resource",
+        "Policies live in one place, are versioned and reviewed",
+        "Unknown requests are denied"
+      ],
+      "success": [
+        "Apps and gateways call the PDP instead of hard-coding rules",
+        "Each decision is logged with the person and the agent"
+      ]
+    },
+    {
       "id": "token-exchange",
       "label": "Down-scoped token exchange",
-      "ring": "keycloak-apps",
+      "ring": "idp-oauth-apps",
       "group": "tokens",
       "tags": [
         "technique/token-exchange"
       ],
       "maturity": 1,
-      "description": "The agent swaps the user's token for a new one for the next tool only, with narrower scope and a short life (RFC 8693, Keycloak standard token exchange).",
+      "description": "The agent swaps the user's token for a new one for the next tool only, with narrower scope and a short life (RFC 8693 token exchange at the IdP).",
       "expressions": [
         {
           "name": "(sample) app2: down-scoped token exchange",
@@ -182,7 +217,7 @@
         }
       ],
       "requires": [
-        "Agents are confidential clients with standard token exchange on",
+        "Agents are confidential clients allowed to exchange tokens",
         "Each agent lists the audiences it may request",
         "Scope only narrows"
       ],
@@ -194,7 +229,7 @@
     {
       "id": "no-passthrough",
       "label": "No token passthrough",
-      "ring": "keycloak-apps",
+      "ring": "idp-oauth-apps",
       "group": "tokens",
       "tags": [
         "technique/no-token-passthrough"
@@ -221,7 +256,7 @@
     {
       "id": "short-lived-tokens",
       "label": "Short-lived agent tokens",
-      "ring": "keycloak-apps",
+      "ring": "idp-oauth-apps",
       "group": "tokens",
       "tags": [
         "technique/short-lived-tokens"
@@ -248,7 +283,7 @@
     {
       "id": "agent-delegation",
       "label": "Agent named in the token",
-      "ring": "keycloak-apps",
+      "ring": "idp-oauth-apps",
       "group": "agents",
       "tags": [
         "technique/agent-delegation"
@@ -275,7 +310,7 @@
     {
       "id": "delegation-consent",
       "label": "Recorded consent for agents",
-      "ring": "keycloak-apps",
+      "ring": "idp-oauth-apps",
       "group": "agents",
       "tags": [
         "technique/delegation-consent"
@@ -302,7 +337,7 @@
     {
       "id": "mcp-resource-server",
       "label": "MCP servers as resource servers",
-      "ring": "keycloak-apps",
+      "ring": "idp-oauth-apps",
       "group": "tokens",
       "tags": [
         "technique/mcp-authorization"
@@ -322,7 +357,7 @@
     {
       "id": "step-up-approval",
       "label": "Ask the person before risky actions",
-      "ring": "keycloak-apps",
+      "ring": "idp-oauth-apps",
       "group": "oversight",
       "tags": [
         "technique/step-up-approval"
@@ -509,7 +544,7 @@
         "technique/identity-brokering"
       ],
       "maturity": 0,
-      "description": "People from a partner realm sign in through it, brokered by our Keycloak, with their accounts linked to local ones.",
+      "description": "People from a partner realm sign in through it, brokered by our IdP, with their accounts linked to local ones.",
       "expressions": [],
       "requires": [
         "The partner realm is set up as an identity provider",

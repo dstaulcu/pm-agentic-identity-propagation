@@ -1,6 +1,20 @@
 {
-  "generatedAt": "2026-12-15T07:01:24Z",
+  "generatedAt": "2026-12-15T13:01:43.954844Z",
   "issues": [
+    {
+      "number": 17,
+      "title": "Gap: no single policy decision point for agent calls",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/17",
+      "assignees": [],
+      "components": [
+        "policy-decision-point"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T13:01:11Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T13:01:11Z"
+    },
     {
       "number": 16,
       "title": "Gap: clients in other networks with their own, separate identity realms",
@@ -29,7 +43,7 @@
       "maturity": 2,
       "createdAt": "2026-12-15T06:38:32Z",
       "closedAt": null,
-      "updatedAt": "2026-12-15T07:01:14Z"
+      "updatedAt": "2026-12-15T13:01:10Z"
     },
     {
       "number": 13,
@@ -130,7 +144,7 @@
       "maturity": 2,
       "createdAt": "2026-12-15T06:38:27Z",
       "closedAt": null,
-      "updatedAt": "2026-12-15T07:01:07Z"
+      "updatedAt": "2026-12-15T13:01:09Z"
     },
     {
       "number": 6,
@@ -190,7 +204,7 @@
     },
     {
       "number": 2,
-      "title": "Gap: Keycloak apps have no agent-sized, down-scoped session tokens",
+      "title": "Gap: OAuth apps have no agent-sized, down-scoped session tokens",
       "state": "open",
       "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/2",
       "assignees": [],
@@ -201,7 +215,7 @@
       "maturity": 2,
       "createdAt": "2026-12-15T06:38:24Z",
       "closedAt": null,
-      "updatedAt": "2026-12-15T07:01:02Z"
+      "updatedAt": "2026-12-15T13:01:08Z"
     },
     {
       "number": 1,
@@ -215,7 +229,7 @@
       "maturity": 2,
       "createdAt": "2026-12-15T06:38:23Z",
       "closedAt": null,
-      "updatedAt": "2026-12-15T07:01:01Z"
+      "updatedAt": "2026-12-15T13:01:07Z"
     }
   ]
 }
