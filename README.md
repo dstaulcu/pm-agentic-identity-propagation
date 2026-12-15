@@ -1,6 +1,6 @@
 # Agentic Identity Propagation: interactive tracker
 
-**▶ Live page: https://dstaulcu.github.io/pm-agentic-identity-propagation/** (once GitHub Pages is switched on; see [Open it](#open-it))
+**▶ Live page: https://dstaulcu.github.io/pm-agentic-identity-propagation/**
 
 [![The Wall view with a card open: readiness gauge, journey stage, next best bets, and the drawer showing the card's tag and what good looks like](docs/screenshot.png)](https://dstaulcu.github.io/pm-agentic-identity-propagation/)
 
@@ -23,7 +23,7 @@ Every agent action carries the person who asked and the agent that acted, all th
 ## Open it
 | How | Steps |
 |---|---|
-| **Live** | https://dstaulcu.github.io/pm-agentic-identity-propagation/ once Pages is on: Settings → Pages → Source: GitHub Actions, then set the repository variable `PAGES` to `on`. Until then `.github/workflows/pages.yml` skips itself. GitHub serves Pages from a private repository only on paid plans. |
+| **Live** | https://dstaulcu.github.io/pm-agentic-identity-propagation/ (rebuilt on every push, issue change and nightly by `.github/workflows/pages.yml`; needs Settings → Pages → Source: GitHub Actions). The page is public even though the repo is private. After a deploy, hard-refresh (Ctrl+F5): Pages caches for 10 minutes. |
 | **Download from Actions** | Actions → latest **build-site** run → download the `site` artifact → open `index.html` (no server needed). |
 | **Build locally** | `node scripts/build.mjs`, then open `dist/index.html` by double-click. |
 | **Host it** | Copy `dist/index.html` to any static host, file share or GHES Pages. One file, no network calls. |

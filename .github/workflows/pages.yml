@@ -1,6 +1,6 @@
 # Publishes the built single-file site to GitHub Pages (github.com). On GitHub Enterprise Server or any other host,
 # delete this file and publish dist/ (see build-site artifact) however your environment serves static pages.
-# Skipped until Pages is on: Settings > Pages > Source: GitHub Actions, then set the repository variable PAGES to on.
+# Needs Settings > Pages > Source: GitHub Actions.
 name: pages
 on:
   push: { branches: [main] }
@@ -11,7 +11,6 @@ permissions: { contents: read, issues: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   deploy:
-    if: ${{ vars.PAGES == 'on' }}
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
     steps:
