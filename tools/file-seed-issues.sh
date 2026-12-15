@@ -5,7 +5,7 @@ repo="$1"
 for l in "identity-gap:d73a4a" "sample-app:0e8a16" "tier-1:1d76db" "tier-2:5319e7" "tier-3:b60205"; do
   gh api "repos/$repo/labels" -f name="${l%%:*}" -f color="${l##*:}" >/dev/null 2>&1 || true
 done
-for f in seed-issues/*.md; do
+for f in seed-issues/[0-9]*.md; do
   title=$(sed -n 's/^title: "\(.*\)"$/\1/p' "$f")
   labels=$(sed -n 's/^labels: \[\(.*\)\]$/\1/p' "$f" | tr -d ' ')
   body=$(awk 'n>=2{print} /^---$/{n++}' "$f")

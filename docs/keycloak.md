@@ -34,4 +34,30 @@ read December 2026. Check it against the version you run.
 | user groups (`finance`, `engineering`) | realm groups with a group membership mapper on the exchanged token |
 | `grant_consent` | delegation preview's `may_act` handling, or a policy you own until it is supported |
 
+## Clients in other networks with separate realms
+
+When a client's users and agents come from a separate identity realm in another network, the token must be
+carried across the boundary rather than replaced by a shared account. Two routes, tracked in the starter
+issue on cross-realm flows:
+
+```mermaid
+sequenceDiagram
+    participant Agent as Partner agent<br/>(partner network)
+    participant PAS as Partner realm
+    participant AS as Our realm (Keycloak)
+    participant Tool as Our tool
+    Agent->>PAS: token exchange (RFC 8693)<br/>audience = our realm
+    PAS-->>Agent: signed JWT authorization grant (aud = our realm)
+    Agent->>AS: grant_type = jwt-bearer (RFC 7523)<br/>assertion = that JWT
+    Note over AS: trusts partner keys,<br/>maps partner user to local identity
+    AS-->>Agent: local token for our tool
+    Agent->>Tool: call
+```
+
+- **Chaining across domains** (above): IETF draft-ietf-oauth-identity-chaining-17, in the RFC Editor queue as of
+  December 2026. Keycloak's guide describes external-to-internal exchange as standard token exchange combined with
+  the JWT authorization grant; confirm that grant's status in your version.
+- **Identity brokering:** the partner realm as a Keycloak identity provider, users linked to local accounts. Best
+  for people signing in interactively.
+
 A runnable Keycloak realm export and docker-compose are tracked as a starter issue.

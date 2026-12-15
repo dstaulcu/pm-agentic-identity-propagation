@@ -28,6 +28,8 @@ Every app an agent needs to reach falls into one of three tiers, and each has it
 
 [app1](app1-shared-credential/) is the shared-credential baseline all three tiers start from.
 
+**Clients in other networks** with separate identity realms add one more step before any tier: carrying the user across the realm boundary. See [docs/keycloak.md](docs/keycloak.md#clients-in-other-networks-with-separate-realms).
+
 ## The five sample apps
 
 Each app is a few dozen lines of plain Python with no installs. Run one and read its output; each folder's README has the picture.
@@ -72,6 +74,7 @@ The rule of thumb: **never reuse a token across a hop; exchange it.** Each hop g
 - **Tier 1 apps (Keycloak OAuth):** make the agent a confidential client with standard token exchange, list the tools it may reach as audiences, and give exchanged tokens a short lifetime (app2).
 - **Tier 2 apps (no OAuth):** front each with an identity-aware proxy as its only entrance, and swap the shared bot key for signed user and agent headers or mutual TLS on that link (app4).
 - **Tier 3 resources (SMB/DFS shares, Kerberos-only services):** put a policy gateway in front so the user is known up to the last hop and the audit record survives (app5, File Share Gateway).
+- **Partner networks with separate realms:** trust the partner realm's keys and accept its signed grants, or broker its users, rather than issuing it a shared account (docs/keycloak.md).
 - **What to retire everywhere:** shared service accounts and bot keys that can reach everything (app1), and any tool that accepts tokens without an audience check (app2).
 - **Tracking the gaps:** each gap is an issue labelled `identity-gap`; use the *Identity gap report* form to add one from your environment.
 
