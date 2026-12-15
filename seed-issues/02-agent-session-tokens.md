@@ -1,0 +1,12 @@
+---
+title: "Gap: Keycloak apps have no agent-sized, down-scoped session tokens"
+labels: [identity-gap, tier-1]
+---
+Apps already on Keycloak OAuth only see full user tokens or service-account tokens. Agents need tokens that are for one tool (audience), cover one step (scope) and last minutes, not hours.
+
+Pattern: RFC 8693 token exchange per hop, Keycloak standard token exchange (supported). Shown by app2.
+
+- [ ] Agent backend registered as a confidential client with Standard token exchange on
+- [ ] Each tool registered as a reachable audience; UI tokens carry the agent in `aud`
+- [ ] Short lifetime for exchanged tokens decided (lab uses 120 s)
+- [ ] Scopes per tool defined so agents can ask for read-only where that's enough

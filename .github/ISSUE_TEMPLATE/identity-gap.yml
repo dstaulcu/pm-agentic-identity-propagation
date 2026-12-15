@@ -1,0 +1,55 @@
+name: Identity gap report
+description: A place where a user's identity is lost, over-powered or unattributed on the way to a tool.
+title: "Gap: "
+labels: ["identity-gap"]
+body:
+  - type: markdown
+    attributes:
+      value: Describe what happens today. Leave out hostnames, secrets and anything not meant to leave your organization.
+  - type: input
+    id: hop
+    attributes:
+      label: Which hop?
+      description: From where to where does the identity get lost, for example "agent to file share".
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Which tier is the target system?
+      options:
+        - "1: already uses Keycloak OAuth"
+        - "2: no OAuth at all"
+        - "3: no clean path (SMB file shares and the like)"
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: pattern
+    attributes:
+      label: Closest pattern today
+      options:
+        - Shared service account or bot API key (app1)
+        - User's token forwarded unchanged (app2)
+        - Exchanged token without the agent named (app2 to app3)
+        - App has its own logins, no OAuth (app4)
+        - Backend can't take tokens at all (app5)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What happens today
+      description: Who the target system thinks is calling, and what the audit log shows.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Why it matters
+      description: Over-access, missing audit trail, consent, compliance, user experience.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Ideas for a fix

@@ -1,0 +1,20 @@
+name: Feature request
+description: Docs, diagrams, tooling or lab improvements.
+title: "Feature: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What you'd like
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Who it helps and why
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Mainly for
+      options: [Everyday users, Administrators, Developers]

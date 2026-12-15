@@ -1,0 +1,32 @@
+name: Sample app request
+description: Ask for a new small app that demonstrates one auth pattern.
+title: "Sample app: "
+labels: ["sample-app"]
+body:
+  - type: textarea
+    id: pattern
+    attributes:
+      label: The pattern to show
+      description: One pattern per app, for example "agent calls a SaaS API with the user's brokered identity".
+    validations:
+      required: true
+  - type: textarea
+    id: broken
+    attributes:
+      label: Broken or legacy starting point
+  - type: textarea
+    id: modern
+    attributes:
+      label: Modern target flow
+  - type: input
+    id: standards
+    attributes:
+      label: Standards involved
+      description: For example RFC 8693, RFC 8707, OIDC, MCP authorization.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Sample rules
+      options:
+        - label: Runs with the standard library only, like app1 to app5
+        - label: Has tests that show the gap and the fix
