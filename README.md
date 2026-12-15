@@ -28,6 +28,7 @@ Every agent action carries the person who asked and the agent that acted, all th
 | **Build locally** | `node scripts/build.mjs`, then open `dist/index.html` by double-click. |
 | **Host it** | Copy `dist/index.html` to any static host, file share or GHES Pages. One file, no network calls. |
 | **Dev mode** | `python -m http.server 8765`, open `http://localhost:8765` (only when editing `src/`). |
+| **Releases** | Tagged `vX.Y.Z` on GitHub; what changed is in [CHANGELOG.md](CHANGELOG.md). |
 
 The board works exactly like the framework's: **Wall**, **Map** and **Glossary** views, color by maturity, gap or open work, `Ctrl K` to jump anywhere, `?` for shortcuts, and a phone layout. The [handbook](docs/handbook.md) has the five-minute tour.
 
@@ -134,6 +135,7 @@ scripts/                build, sync-issues, create-labels, check-tags, check-lay
 app1-… to app5-…        sample apps; lab/ is their shared toy identity provider and resource
 docs/                   handbook, standards, reference IdP (Keycloak) notes, infographic prompts, screenshot
 seed-issues/, tools/    the starter issues and the script that filed them
+VERSION, CHANGELOG.md   the release number and what changed in each release (tags are vX.Y.Z)
 .github/                tests, build-site and pages workflows, issue forms
 ```
 
