@@ -1,6 +1,6 @@
 ---
 title: "Gap: no record that a user let an agent act for them, or how far"
-labels: [identity-gap]
+labels: [identity-gap, component:delegation-consent, maturity:2]
 ---
 Nothing today captures "Alice lets the research agent read files for her until Friday". Without it, any agent with exchange rights can act for any user who signed in.
 

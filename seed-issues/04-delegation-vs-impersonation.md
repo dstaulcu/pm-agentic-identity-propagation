@@ -1,6 +1,6 @@
 ---
 title: "Gap: tokens don't say an agent was involved (delegation vs impersonation)"
-labels: [identity-gap, tier-1]
+labels: [identity-gap, tier-1, component:agent-delegation, maturity:2]
 ---
 Plain token exchange keeps the user but hides the agent: RFC 8693 calls this impersonation. Tools can't apply agent-specific rules, and logs can't tell a person's click from an agent's action.
 

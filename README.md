@@ -1,13 +1,37 @@
-# Agentic Identity Propagation
+# Agentic Identity Propagation: interactive tracker
 
-**When an AI agent does something for you, the system on the other end should know it was you, and that an agent did it.**
+**▶ Live page: https://dstaulcu.github.io/pm-agentic-identity-propagation/** (once GitHub Pages is switched on; see [Open it](#open-it))
 
-Today it usually doesn't. Agents call tools with a shared service account, or forward whatever token they were given, so the tool either sees nobody or sees you with far more power than the task needs. This project tracks those gaps and shows, with five small runnable apps, how to move from the broken patterns to modern ones.
+[![The Wall view with a card open: readiness gauge, journey stage, next best bets, and the drawer showing the card's tag and what good looks like](docs/screenshot.png)](https://dstaulcu.github.io/pm-agentic-identity-propagation/)
 
-![Overview infographic](docs/infographics/overview.png)
-<sub>Image to come: the prompt is in [docs/infographics](docs/infographics/README.md).</sub>
+*Wall view with the "Down-scoped token exchange" card open. Every card shows its tag, what good looks like, and the issues that move it forward.*
 
-## For everyone: what changes for you
+**When an AI agent does something for you, the system on the other end should know it was you, and that an agent did it.** Today it usually doesn't: agents call tools with a shared service account, or forward whatever token they were given. This repo is a board of the 21 building blocks that fix that, across five rings (foundations, the three kinds of app, and other networks), with five small runnable apps that show the patterns. It uses the same board as the [PM agentic AI framework](https://github.com/dstaulcu/pm-agentic-ai-framework): one self-contained HTML file, driven by GitHub issues.
+
+| For | It gives you |
+|---|---|
+| **A room full of PMs** | A projector-ready board: a readiness gauge, the current journey stage (from "Shared accounts" to "Everywhere"), and the gaps that matter most. |
+| **Contributors** | The right `#technique/…` tag for an email, Jira issue or Confluence page about this work, so it rolls up to a card. |
+| **Engineers** | Five sample apps in plain Python, one per pattern, with tests. No installs. |
+| **Maintainers** | State that comes from GitHub issues: close an issue and the board moves. |
+
+> **Starting values.** A card at *Idea / prototype* means a sample app in this repo shows the pattern; nothing is deployed yet. Set real maturity, targets and what is running in `data/components.json`.
+
+### What we're playing for
+Every agent action carries the person who asked and the agent that acted, all the way to the system that does the work. Access stays as narrow as the person's own, each token is good for one tool for a few minutes, and the log reads "Alice, via the research agent" instead of "service account". The overview infographic prompt is in [docs/infographics](docs/infographics/README.md) (issue #15).
+
+## Open it
+| How | Steps |
+|---|---|
+| **Live** | https://dstaulcu.github.io/pm-agentic-identity-propagation/ once Pages is on: Settings → Pages → Source: GitHub Actions, then set the repository variable `PAGES` to `on`. Until then `.github/workflows/pages.yml` skips itself. GitHub serves Pages from a private repository only on paid plans. |
+| **Download from Actions** | Actions → latest **build-site** run → download the `site` artifact → open `index.html` (no server needed). |
+| **Build locally** | `node scripts/build.mjs`, then open `dist/index.html` by double-click. |
+| **Host it** | Copy `dist/index.html` to any static host, file share or GHES Pages. One file, no network calls. |
+| **Dev mode** | `python -m http.server 8765`, open `http://localhost:8765` (only when editing `src/`). |
+
+The board works exactly like the framework's: **Wall**, **Map** and **Glossary** views, color by maturity, gap or open work, `Ctrl K` to jump anywhere, `?` for shortcuts, and a phone layout. The [handbook](docs/handbook.md) has the five-minute tour.
+
+## What changes for you
 
 | Today | With identity propagation |
 | --- | --- |
@@ -87,6 +111,23 @@ The rule of thumb: **never reuse a token across a hop; exchange it.** Each hop g
 - Standards and terms: [docs/standards.md](docs/standards.md). Infographic prompts and diagrams: [docs/infographics](docs/infographics/README.md).
 - Want another pattern? Open a *Sample app request*. Next candidates are in the starter issues.
 
+### How state gets on the board
+1. **Issues → board.** Label an issue `component:<id>`. `.github/workflows/build-site.yml` syncs issues to `data/issues.json` and rebuilds the page on push, on issue changes and nightly.
+2. **Maturity is derived.** `maturity:1`/`2`/`3` on an issue means "closing this takes the card to that level". A card's maturity is the highest level among its closed such issues, or its baseline in `data/components.json` if higher.
+3. **Hand-edited in `data/components.json`:** rings, cards, tags, targets, what is running (`expressions`), requirements and success criteria. `data/journey.json` holds the five stages.
+4. **Checks:** `node scripts/check-tags.mjs` (every card has a well-formed `<facet>/<name>` tag) and `node scripts/check-layout.mjs` (Map placement). New cards need labels: `node scripts/create-labels.mjs`.
+
+### Layout
+```
+index.html, src/        the board (copied from the PM agentic AI framework, with small changes noted in src/app.js)
+data/                   components.json, journey.json, issues.json (generated)
+scripts/                build, sync-issues, create-labels, check-tags, check-layout
+app1-… to app5-…        sample apps; lab/ is their shared toy identity provider and resource
+docs/                   handbook, standards, Keycloak notes, infographic prompts, screenshot
+seed-issues/, tools/    the starter issues and the script that filed them
+.github/                tests, build-site and pages workflows, issue forms
+```
+
 ```mermaid
 sequenceDiagram
     participant App as appN/app.py
@@ -105,4 +146,9 @@ sequenceDiagram
 
 - [File Share Gateway](https://github.com/dstaulcu/file-share-gateway): a policy gateway in front of DFS/SMB shares for agent workflow steps. app5 is a miniature of its pattern.
 - [PM agentic AI framework](https://github.com/dstaulcu/pm-agentic-ai-framework): the wider framework this work area sits in.
-- [Tag Registry](https://github.com/dstaulcu/tag-registry): notes and documents about this work carry the `identity-propagation` tag, so related work can be found from any of these projects.
+- [Tag Registry](https://github.com/dstaulcu/tag-registry): notes and documents about this work carry the `technique/identity-propagation` tag (proposed in Tag Registry), so related work can be found from any of these projects. It is also this board's project tag, added by **Copy tags**.
+
+## Known gaps
+- Card maturity reflects sample apps, not deployments. Replace it with what is actually running.
+- The page was checked in a headless browser at 1280×800 and 390×844, not on real devices.
+- Mermaid diagrams render on github.com in a browser; the GitHub mobile app may show them as code.

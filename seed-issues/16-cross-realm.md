@@ -1,6 +1,6 @@
 ---
 title: "Gap: clients in other networks with their own, separate identity realms"
-labels: [identity-gap, cross-realm]
+labels: [identity-gap, cross-realm, component:identity-chaining, component:identity-brokering, component:partner-key-trust, maturity:2]
 ---
 Some clients sit in other networks with separate identity realms. Their users and agents arrive with tokens our realm didn't issue, so none of the in-realm patterns (app2 to app5) apply until the identity is carried across the realm boundary without falling back to a shared account.
 

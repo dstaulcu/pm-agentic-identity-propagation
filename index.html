@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agentic Identity Propagation</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header>
+    <h1><span class="eyebrow">Track // Identity-Propagation</span>Agentic Identity <em>Propagation</em></h1>
+    <button id="menubtn" class="jtoggle" aria-label="Filters and options" aria-expanded="false" aria-controls="controls">&#9776;</button>
+    <div class="controls" id="controls">
+      <input id="search" type="search" placeholder="Search…" aria-label="Search components">
+      <div class="grp"><span class="gl">Color</span><div class="seg" role="group" aria-label="Color by">
+        <button data-mode="maturity" class="on">Maturity</button>
+        <button data-mode="gap">Gap</button>
+        <button data-mode="work">Open work</button>
+      </div></div>
+      <div class="grp" id="resgrp" hidden><span class="gl">Resources</span><a id="repolink" class="jtoggle" href="#" target="_blank" rel="noopener" title="Open this project on GitHub: issues, data and docs" hidden><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repo</a><button id="skillbtn" class="jtoggle" title="Claude Code skills for this board: install and use" aria-haspopup="dialog" aria-expanded="false" hidden>&#10022; Skill</button><button id="surveybtn" class="jtoggle" title="Diagnose your area: survey and results" aria-haspopup="dialog" hidden>&#9673; Survey</button><a id="handbookbtn" class="jtoggle" title="Handbook for users and PMs" target="_blank" rel="noopener" hidden>&#9783; Handbook</a></div>
+      <button id="kbd" class="jtoggle" title="Jump to anything (Ctrl+K or /); ? for shortcuts"aria-label="Search and shortcuts">&#8981;</button>
+      <button id="layoutbtn" class="jtoggle" title="Switch between the phone and conference-room layouts (L)">Phone layout</button>
+      <select id="group" aria-label="Filter by section"><option value="">All sections</option></select>
+      <div class="grp"><span class="gl">Ring</span><div id="rings" class="ringchips"></div></div>
+      <div class="grp"><span class="gl">View</span><div class="seg viewseg" role="group" aria-label="View">
+        <button data-view="wall">Wall</button>
+        <button data-view="diagram">Map</button>
+        <button data-view="glossary">Glossary</button>
+      </div><button id="tagsbtn" class="jtoggle" title="Show tags on notes (T)" aria-pressed="false"># Tags</button></div>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button id="zout" title="Zoom out" aria-label="Zoom out">&minus;</button>
+        <button id="zfit" title="Show whole diagram">Fit</button>
+        <button id="zin" title="Zoom in" aria-label="Zoom in">+</button>
+      </div>
+      <button id="jtoggle" class="jtoggle" aria-expanded="false">Journey</button>
+      <button id="presentbtn" class="jtoggle" title="Present (P)" aria-label="Present">&#9654;</button>
+      <button id="resetbtn" class="jtoggle" title="Reset view: clear filters and return to the default" aria-label="Reset view">&#8634; Reset</button>
+      
+      
+    </div>
+  </header>
+  <section id="ready" aria-label="Journey readiness"><button id="qpill" class="qpill" title="Clear this filter" hidden></button></section>
+  <section id="journey" class="journey" aria-label="Human journey"></section>
+  <dialog id="why" aria-label="What we're playing for">
+    <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+    <h2>What we're playing for</h2>
+    <p>Every agent action carries the person who asked and the agent that acted, all the way to the system that does the work. Access stays as narrow as the person's own, each token is good for one tool for a few minutes, and the audit trail reads "Alice, via the research agent" instead of "service account".</p>
+    <p>That holds for apps that already use Keycloak, apps with no OAuth at all, file shares with no clean path, and partners in other networks with their own realms.</p>
+  </dialog>
+  <dialog id="pal" aria-label="Command palette"><input type="text" placeholder="Jump to a component or run a command…" aria-label="Command palette" autocomplete="off"><ul></ul></dialog>
+  <dialog id="help" aria-label="Keyboard shortcuts"><h2>Keyboard shortcuts</h2><dl>
+    <dt>Ctrl K &nbsp;/</dt><dd>Jump to any component or command</dd>
+    <dt>← ↑ → ↓</dt><dd>Move between notes (browses the drawer when it is open)</dd>
+    <dt>Enter</dt><dd>Open the focused note</dd>
+    <dt>J &nbsp;K</dt><dd>Next / previous component</dd>
+    <dt>W &nbsp;M &nbsp;G</dt><dd>Wall / Map / Glossary view</dd>
+    <dt>C</dt><dd>Cycle color: maturity, gap, open work</dd>
+    <dt>0 – 5</dt><dd>All rings / each ring</dd>
+    <dt>T</dt><dd>Show or hide each card's tag on its note</dd>
+    <dt>L</dt><dd>Switch between the phone and conference-room layouts</dd>
+    <dt>P</dt><dd>Present mode, on by default (big type, fewer controls)</dd>
+    <dt>R</dt><dd>Reset view: clear filters, back to the default</dd>
+    <dt>Esc</dt><dd>Close drawer, exit Present mode</dd>
+  </dl><form method="dialog"><button class="x" aria-label="Close">×</button></form></dialog>
+  <dialog id="survey" aria-label="Survey: diagnose your area"></dialog>
+  <div id="skillpop" class="pop" role="dialog" aria-label="Claude Code skills" hidden></div>
+  <main>
+    <div id="diagram" aria-label="Framework diagram"></div>
+    <div id="wall" aria-label="Framework wall" hidden></div>
+    <div id="glossary" aria-label="Tag glossary" hidden></div>
+    <aside id="panel" aria-live="polite"></aside>
+  </main>
+  <footer id="legend"></footer>
+  <p id="credit">Board adapted from the PM agentic AI framework tracker. Standards: RFC 8693 token exchange, the MCP authorization spec and the IETF identity chaining draft; see docs/standards.md.</p>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+{
+  "_readme": "maturity: 0 unassessed or not started, 1 idea or prototype, 2 pilot or partial, 3 production. A maturity of 1 here means a runnable sample in this repo shows the pattern; nothing is deployed yet. expressions[]: {name, url?, owner?, note?}. Issues link to a card with the label component:<id>, and maturity:N on an issue means closing it takes the card to N. tags[] are <facet>/<name>; check them with node scripts/check-tags.mjs. Rings with stack:true share one Wall column. Edit these values for your environment.",
+  "tagFacets": {
+    "technique": "a capability or method, named by capability, not by tool",
+    "tool": "a named product or service the work uses or integrates with",
+    "project": "the initiative the work is for"
+  },
+  "projectTag": "technique/identity-propagation",
+  "handbook": "docs/handbook.md",
+  "rings": [
+    {
+      "id": "foundations",
+      "label": "Foundations",
+      "tagline": "Know who is asking",
+      "color": "#cfe0ff"
+    },
+    {
+      "id": "keycloak-apps",
+      "label": "Keycloak OAuth apps",
+      "tagline": "Exchange a small token per hop",
+      "color": "#2de2e6"
+    },
+    {
+      "id": "no-oauth-apps",
+      "label": "Apps with no OAuth",
+      "tagline": "Put an identity-aware front door in front",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "no-clean-path",
+      "label": "No clean path",
+      "tagline": "Gate file shares and legacy systems with policy",
+      "color": "#ffe066"
+    },
+    {
+      "id": "other-networks",
+      "label": "Other networks",
+      "tagline": "Carry identity across separate realms",
+      "color": "#ff4fd8"
+    }
+  ],
+  "groups": {
+    "basics": "Basics",
+    "tokens": "Tokens",
+    "agents": "Agents and consent",
+    "entry": "Front doors",
+    "legacy": "Legacy gateways",
+    "federation": "Federation",
+    "oversight": "Audit and oversight"
+  },
+  "components": [
+    {
+      "id": "oidc-sign-in",
+      "label": "User sign-in with OIDC",
+      "ring": "foundations",
+      "group": "basics",
+      "tags": [
+        "technique/oidc-sign-in"
+      ],
+      "maturity": 0,
+      "description": "People sign in to the assistant with OpenID Connect (authorization code with PKCE), so the agent starts with a real user token.",
+      "expressions": [],
+      "requires": [
+        "Every assistant UI signs users in through the identity provider",
+        "No assistant keeps its own passwords"
+      ],
+      "success": [
+        "The agent backend receives a user token for every request",
+        "A shared demo login is never needed"
+      ]
+    },
+    {
+      "id": "audience-validation",
+      "label": "Audience checks at every tool",
+      "ring": "foundations",
+      "group": "basics",
+      "tags": [
+        "technique/audience-validation"
+      ],
+      "maturity": 1,
+      "description": "Each tool accepts only tokens issued for it (the aud claim), so a token meant for one service can't be replayed at another.",
+      "expressions": [
+        {
+          "name": "(sample) app2: down-scoped token exchange",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app2-downscoped-exchange",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        }
+      ],
+      "requires": [
+        "Tools validate issuer, signature, expiry and audience",
+        "Tokens with a stray audience are refused"
+      ],
+      "success": [
+        "A token minted for the agent is refused at the tool",
+        "Refusals are logged with the reason"
+      ]
+    },
+    {
+      "id": "signing-keys",
+      "label": "Signing keys published as JWKS",
+      "ring": "foundations",
+      "group": "basics",
+      "tags": [
+        "technique/token-signing-keys"
+      ],
+      "maturity": 0,
+      "description": "Tokens are signed with asymmetric keys that tools fetch from the identity provider's published key set, and keys rotate without outages.",
+      "expressions": [],
+      "requires": [
+        "The identity provider publishes a JWKS endpoint",
+        "Tools cache keys and handle rotation"
+      ],
+      "success": [
+        "A key rotation causes no failed calls",
+        "No shared secret is used to verify tokens"
+      ]
+    },
+    {
+      "id": "app-tier-inventory",
+      "label": "Inventory of apps by tier",
+      "ring": "foundations",
+      "group": "oversight",
+      "tags": [
+        "technique/identity-inventory"
+      ],
+      "maturity": 0,
+      "description": "A list of the systems agents need, each sorted into a tier: Keycloak OAuth, no OAuth, or no clean path.",
+      "expressions": [],
+      "requires": [
+        "Each system has an owner and a tier",
+        "The list notes how agents reach it today"
+      ],
+      "success": [
+        "Every agent integration maps to a tier and a pattern",
+        "Shared accounts in use are counted"
+      ]
+    },
+    {
+      "id": "subject-actor-audit",
+      "label": "Audit that names person and agent",
+      "ring": "foundations",
+      "group": "oversight",
+      "tags": [
+        "technique/identity-audit"
+      ],
+      "maturity": 1,
+      "description": "Logs at every tool record the person and the chain of agents that acted, so an action can be traced back across hops.",
+      "expressions": [
+        {
+          "name": "(sample) app3: delegation with the agent named",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app3-delegation",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        }
+      ],
+      "requires": [
+        "Tools log the subject and the act chain from the token",
+        "Logs reach the central log platform"
+      ],
+      "success": [
+        "Any agent action can be traced to a person in one search",
+        "No log line says only 'service account'"
+      ]
+    },
+    {
+      "id": "token-exchange",
+      "label": "Down-scoped token exchange",
+      "ring": "keycloak-apps",
+      "group": "tokens",
+      "tags": [
+        "technique/token-exchange"
+      ],
+      "maturity": 1,
+      "description": "The agent swaps the user's token for a new one for the next tool only, with narrower scope and a short life (RFC 8693, Keycloak standard token exchange).",
+      "expressions": [
+        {
+          "name": "(sample) app2: down-scoped token exchange",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app2-downscoped-exchange",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        }
+      ],
+      "requires": [
+        "Agents are confidential clients with standard token exchange on",
+        "Each agent lists the audiences it may request",
+        "Scope only narrows"
+      ],
+      "success": [
+        "Every tool call carries a token minted for that tool",
+        "Exchanged tokens live minutes, not hours"
+      ]
+    },
+    {
+      "id": "no-passthrough",
+      "label": "No token passthrough",
+      "ring": "keycloak-apps",
+      "group": "tokens",
+      "tags": [
+        "technique/no-token-passthrough"
+      ],
+      "maturity": 1,
+      "description": "Agents never forward the token they received; they exchange it. The MCP spec forbids passthrough for the same reason.",
+      "expressions": [
+        {
+          "name": "(sample) app2: down-scoped token exchange",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app2-downscoped-exchange",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        }
+      ],
+      "requires": [
+        "Code review and tests check for forwarded tokens",
+        "Tools reject tokens not issued for them"
+      ],
+      "success": [
+        "No agent forwards a user token",
+        "A passthrough attempt fails and is logged"
+      ]
+    },
+    {
+      "id": "short-lived-tokens",
+      "label": "Short-lived agent tokens",
+      "ring": "keycloak-apps",
+      "group": "tokens",
+      "tags": [
+        "technique/short-lived-tokens"
+      ],
+      "maturity": 1,
+      "description": "Tokens the agent holds expire within minutes and never outlive the user's own session.",
+      "expressions": [
+        {
+          "name": "(sample) app2: down-scoped token exchange",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app2-downscoped-exchange",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        }
+      ],
+      "requires": [
+        "Exchange lifetime is set per agent client",
+        "Lifetime never exceeds the subject token's remaining life"
+      ],
+      "success": [
+        "Agent tokens expire within five minutes",
+        "No long-lived agent token is stored"
+      ]
+    },
+    {
+      "id": "agent-delegation",
+      "label": "Agent named in the token",
+      "ring": "keycloak-apps",
+      "group": "agents",
+      "tags": [
+        "technique/agent-delegation"
+      ],
+      "maturity": 1,
+      "description": "Delegation rather than impersonation: the token says the person (sub) and the agent acting for them (act), nested for chains of agents.",
+      "expressions": [
+        {
+          "name": "(sample) app3: delegation with the agent named",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app3-delegation",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        }
+      ],
+      "requires": [
+        "The identity provider issues act claims on exchange",
+        "Tools read the current actor and the chain"
+      ],
+      "success": [
+        "Every agent token names the agent",
+        "Two-hop chains show both agents"
+      ]
+    },
+    {
+      "id": "delegation-consent",
+      "label": "Recorded consent for agents",
+      "ring": "keycloak-apps",
+      "group": "agents",
+      "tags": [
+        "technique/delegation-consent"
+      ],
+      "maturity": 1,
+      "description": "A record that a person let an agent act for them, and how far (RFC 8693 may_act or a policy at the identity provider).",
+      "expressions": [
+        {
+          "name": "(sample) app3: delegation with the agent named",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app3-delegation",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        }
+      ],
+      "requires": [
+        "Consent is stored per person, agent and scope",
+        "Exchange is refused without consent"
+      ],
+      "success": [
+        "People can see and revoke what agents may do for them",
+        "No agent exceeds the scope a person agreed to"
+      ]
+    },
+    {
+      "id": "mcp-resource-server",
+      "label": "MCP servers as resource servers",
+      "ring": "keycloak-apps",
+      "group": "tokens",
+      "tags": [
+        "technique/mcp-authorization"
+      ],
+      "maturity": 0,
+      "description": "MCP servers follow the MCP authorization spec: protected resource metadata, audience checks, and the resource parameter clients must send.",
+      "expressions": [],
+      "requires": [
+        "MCP servers publish protected resource metadata",
+        "The identity provider handles the resource parameter, or a mapping covers it"
+      ],
+      "success": [
+        "An MCP client gets a token bound to one MCP server",
+        "MCP servers refuse tokens for other audiences"
+      ]
+    },
+    {
+      "id": "step-up-approval",
+      "label": "Ask the person before risky actions",
+      "ring": "keycloak-apps",
+      "group": "oversight",
+      "tags": [
+        "technique/step-up-approval"
+      ],
+      "maturity": 0,
+      "description": "High-risk agent actions wait for the person's approval, so delegation never means unattended access to everything.",
+      "expressions": [],
+      "requires": [
+        "Actions are classed by risk",
+        "High-risk calls need a fresh approval from the person"
+      ],
+      "success": [
+        "No high-risk action runs without a recorded approval",
+        "Approvals show in the audit trail"
+      ]
+    },
+    {
+      "id": "front-door-proxy",
+      "label": "Identity-aware front door",
+      "ring": "no-oauth-apps",
+      "group": "entry",
+      "tags": [
+        "technique/identity-aware-proxy"
+      ],
+      "maturity": 1,
+      "description": "Apps with no OAuth sit behind a proxy that checks the agent's token and the scope each route needs, and is the app's only entrance.",
+      "expressions": [
+        {
+          "name": "(sample) app4: front door for an app with no OAuth",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app4-no-oauth-front-door",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        }
+      ],
+      "requires": [
+        "Each app is reachable only through the front door",
+        "Routes map to scopes"
+      ],
+      "success": [
+        "Agents reach no-OAuth apps without a shared bot key",
+        "Users never exceed their own roles in the app"
+      ]
+    },
+    {
+      "id": "signed-identity-headers",
+      "label": "Signed user and agent headers",
+      "ring": "no-oauth-apps",
+      "group": "entry",
+      "tags": [
+        "technique/signed-identity-headers"
+      ],
+      "maturity": 1,
+      "description": "The front door passes the user and agent to the app in signed headers or over mutual TLS, so the app can trust who is asking.",
+      "expressions": [
+        {
+          "name": "(sample) app4: front door for an app with no OAuth",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app4-no-oauth-front-door",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        }
+      ],
+      "requires": [
+        "The proxy-to-app link is signed or uses mutual TLS",
+        "Apps reject unsigned identity headers"
+      ],
+      "success": [
+        "Apps log the person and the agent for every call",
+        "Header spoofing fails"
+      ]
+    },
+    {
+      "id": "retire-shared-accounts",
+      "label": "Retire shared accounts and bot keys",
+      "ring": "no-oauth-apps",
+      "group": "oversight",
+      "tags": [
+        "technique/retire-shared-accounts"
+      ],
+      "maturity": 0,
+      "description": "Shared service accounts and bot keys that reach everything are replaced by per-user, per-agent access.",
+      "expressions": [
+        {
+          "name": "(sample) app1: shared-credential baseline",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app1-shared-credential",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        }
+      ],
+      "requires": [
+        "Shared credentials used by agents are listed",
+        "Each has a replacement pattern"
+      ],
+      "success": [
+        "No agent uses a credential trusted for everything",
+        "Retired keys are revoked"
+      ]
+    },
+    {
+      "id": "file-share-gateway",
+      "label": "Policy gateway for file shares",
+      "ring": "no-clean-path",
+      "group": "legacy",
+      "tags": [
+        "technique/file-share-gateway"
+      ],
+      "maturity": 1,
+      "description": "A gateway in front of SMB/DFS shares checks the person and agent against policy before it reads with its own credential, and keeps the audit record.",
+      "expressions": [
+        {
+          "name": "(sample) app5: gateway for a file share",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app5-legacy-gateway",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        },
+        {
+          "name": "File Share Gateway",
+          "url": "https://github.com/dstaulcu/file-share-gateway",
+          "owner": "Dave",
+          "note": "The full project this sample miniaturizes."
+        }
+      ],
+      "requires": [
+        "Agents reach shares only through the gateway",
+        "The gateway's share credential is held only by the gateway"
+      ],
+      "success": [
+        "File reads by agents are attributed to a person",
+        "Access follows group membership, default deny"
+      ]
+    },
+    {
+      "id": "path-policy-registry",
+      "label": "Path-to-group policy registry",
+      "ring": "no-clean-path",
+      "group": "legacy",
+      "tags": [
+        "technique/path-policy-registry"
+      ],
+      "maturity": 1,
+      "description": "A registry maps share paths to the groups that may read them, matched by longest prefix, with allowed agents per path.",
+      "expressions": [
+        {
+          "name": "(sample) app5: gateway for a file share",
+          "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/tree/main/app5-legacy-gateway",
+          "owner": "This repo",
+          "note": "Runnable sample with tests, not a deployment. Replace with what is actually running."
+        }
+      ],
+      "requires": [
+        "Policies are versioned and reviewed",
+        "Unknown paths are denied"
+      ],
+      "success": [
+        "Every path an agent reads has an owner and a policy",
+        "Policy changes are audited"
+      ]
+    },
+    {
+      "id": "identity-chaining",
+      "label": "Identity chaining across realms",
+      "ring": "other-networks",
+      "group": "federation",
+      "tags": [
+        "technique/identity-chaining"
+      ],
+      "maturity": 0,
+      "description": "A client in another network exchanges its token at its home realm for a signed grant for our realm, then trades it here for a local token (IETF identity chaining draft, RFC 7523).",
+      "expressions": [],
+      "requires": [
+        "Our realm trusts the partner realm's keys",
+        "Partner users map to local identities"
+      ],
+      "success": [
+        "Partner agents call our tools with their own users named",
+        "No partner is issued a shared account"
+      ]
+    },
+    {
+      "id": "identity-brokering",
+      "label": "Brokered sign-in for partner users",
+      "ring": "other-networks",
+      "group": "federation",
+      "tags": [
+        "technique/identity-brokering"
+      ],
+      "maturity": 0,
+      "description": "People from a partner realm sign in through it, brokered by our Keycloak, with their accounts linked to local ones.",
+      "expressions": [],
+      "requires": [
+        "The partner realm is set up as an identity provider",
+        "Account linking rules are agreed"
+      ],
+      "success": [
+        "Partner staff sign in with their own accounts",
+        "Linked accounts carry the right groups"
+      ]
+    },
+    {
+      "id": "partner-key-trust",
+      "label": "Trusted partner keys",
+      "ring": "other-networks",
+      "group": "federation",
+      "tags": [
+        "technique/partner-key-trust"
+      ],
+      "maturity": 0,
+      "description": "How we learn and rotate the keys of partner realms, by fetching their metadata or exchanging keys when networks can't reach each other.",
+      "expressions": [],
+      "requires": [
+        "Each partner's keys and rotation process are documented",
+        "Key changes are tested before they go live"
+      ],
+      "success": [
+        "A partner key rotation causes no outage",
+        "Untrusted issuers are refused"
+      ]
+    },
+    {
+      "id": "saas-on-behalf",
+      "label": "External SaaS APIs as the user",
+      "ring": "other-networks",
+      "group": "federation",
+      "tags": [
+        "technique/saas-delegation"
+      ],
+      "maturity": 0,
+      "description": "Agents call outside SaaS APIs with the user's own authorization, not a shared integration account.",
+      "expressions": [],
+      "requires": [
+        "Each SaaS integration has a per-user grant",
+        "Tokens for outside services are stored safely and short-lived"
+      ],
+      "success": [
+        "SaaS audit logs show the real user",
+        "Revoking a user's access stops the agent too"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 title: "Gap: tools that accept forwarded user tokens (token passthrough)"
-labels: [identity-gap, tier-1]
+labels: [identity-gap, tier-1, component:no-passthrough, maturity:2]
 ---
 Some agents forward the user's own token to tools, which only works when the tool skips its audience check. Any such tool also accepts replayed tokens meant for others. The MCP authorization spec forbids passthrough for MCP servers.
 

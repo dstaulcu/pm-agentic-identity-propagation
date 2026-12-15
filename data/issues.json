@@ -1,0 +1,221 @@
+{
+  "generatedAt": "2026-12-15T07:01:24Z",
+  "issues": [
+    {
+      "number": 16,
+      "title": "Gap: clients in other networks with their own, separate identity realms",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/16",
+      "assignees": [],
+      "components": [
+        "identity-chaining",
+        "identity-brokering",
+        "partner-key-trust"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T06:39:17Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:15Z"
+    },
+    {
+      "number": 14,
+      "title": "Feature: inventory template to sort apps into the three tiers",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/14",
+      "assignees": [],
+      "components": [
+        "app-tier-inventory"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T06:38:32Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:14Z"
+    },
+    {
+      "number": 13,
+      "title": "Feature: ask the person before high-risk agent actions",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/13",
+      "assignees": [],
+      "components": [
+        "step-up-approval"
+      ],
+      "maturity": 1,
+      "createdAt": "2026-12-15T06:38:31Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:13Z"
+    },
+    {
+      "number": 12,
+      "title": "Sample app: agents calling an external SaaS API as the user",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/12",
+      "assignees": [],
+      "components": [
+        "saas-on-behalf"
+      ],
+      "maturity": null,
+      "createdAt": "2026-12-15T06:38:30Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:12Z"
+    },
+    {
+      "number": 11,
+      "title": "Sample app: an MCP server as a proper resource server",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/11",
+      "assignees": [],
+      "components": [
+        "mcp-resource-server"
+      ],
+      "maturity": null,
+      "createdAt": "2026-12-15T06:38:30Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:11Z"
+    },
+    {
+      "number": 10,
+      "title": "Sample app: run app2 and app3 against a real Keycloak",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/10",
+      "assignees": [],
+      "components": [
+        "token-exchange",
+        "agent-delegation"
+      ],
+      "maturity": null,
+      "createdAt": "2026-12-15T06:38:29Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:11Z"
+    },
+    {
+      "number": 9,
+      "title": "Gap: Keycloak doesn't accept the `resource` parameter that MCP clients must send",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/9",
+      "assignees": [],
+      "components": [
+        "mcp-resource-server"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T06:38:28Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:10Z"
+    },
+    {
+      "number": 8,
+      "title": "Gap: SMB/DFS file shares and other systems with no clean path",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/8",
+      "assignees": [],
+      "components": [
+        "file-share-gateway",
+        "path-policy-registry"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T06:38:28Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:09Z"
+    },
+    {
+      "number": 7,
+      "title": "Gap: internal apps with no OAuth at all",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/7",
+      "assignees": [],
+      "components": [
+        "front-door-proxy",
+        "signed-identity-headers"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T06:38:27Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:07Z"
+    },
+    {
+      "number": 6,
+      "title": "Gap: audit can't link an agent's action back to the person across hops",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/6",
+      "assignees": [],
+      "components": [
+        "subject-actor-audit"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T06:38:26Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:06Z"
+    },
+    {
+      "number": 5,
+      "title": "Gap: no record that a user let an agent act for them, or how far",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/5",
+      "assignees": [],
+      "components": [
+        "delegation-consent"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T06:38:26Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:05Z"
+    },
+    {
+      "number": 4,
+      "title": "Gap: tokens don't say an agent was involved (delegation vs impersonation)",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/4",
+      "assignees": [],
+      "components": [
+        "agent-delegation"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T06:38:25Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:04Z"
+    },
+    {
+      "number": 3,
+      "title": "Gap: tools that accept forwarded user tokens (token passthrough)",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/3",
+      "assignees": [],
+      "components": [
+        "no-passthrough"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T06:38:24Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:03Z"
+    },
+    {
+      "number": 2,
+      "title": "Gap: Keycloak apps have no agent-sized, down-scoped session tokens",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/2",
+      "assignees": [],
+      "components": [
+        "token-exchange",
+        "short-lived-tokens"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T06:38:24Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:02Z"
+    },
+    {
+      "number": 1,
+      "title": "Gap: agents reach systems with shared service accounts and bot keys",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-identity-propagation/issues/1",
+      "assignees": [],
+      "components": [
+        "retire-shared-accounts"
+      ],
+      "maturity": 2,
+      "createdAt": "2026-12-15T06:38:23Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-15T07:01:01Z"
+    }
+  ]
+}

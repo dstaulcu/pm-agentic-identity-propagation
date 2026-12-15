@@ -1,6 +1,6 @@
 ---
 title: "Gap: audit can't link an agent's action back to the person across hops"
-labels: [identity-gap]
+labels: [identity-gap, component:subject-actor-audit, maturity:2]
 ---
 Even when identity reaches a tool, each system logs differently and agent-to-agent hops are invisible. We need one record shape: subject, current actor, earlier actors, client, audience, decision, and a correlation id that follows the request.
 

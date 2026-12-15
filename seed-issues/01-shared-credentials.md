@@ -1,6 +1,6 @@
 ---
 title: "Gap: agents reach systems with shared service accounts and bot keys"
-labels: [identity-gap, tier-1, tier-2, tier-3]
+labels: [identity-gap, tier-1, tier-2, tier-3, component:retire-shared-accounts, maturity:2]
 ---
 Across all three tiers, agents call systems with one shared credential (a Keycloak service account, a "bot" API key, or a share login). The target never learns who asked, the credential is usually trusted far beyond any one user, and the audit log says only the account name.
 

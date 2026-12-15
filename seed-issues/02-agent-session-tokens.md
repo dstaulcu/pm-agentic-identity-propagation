@@ -1,6 +1,6 @@
 ---
 title: "Gap: Keycloak apps have no agent-sized, down-scoped session tokens"
-labels: [identity-gap, tier-1]
+labels: [identity-gap, tier-1, component:token-exchange, component:short-lived-tokens, maturity:2]
 ---
 Apps already on Keycloak OAuth only see full user tokens or service-account tokens. Agents need tokens that are for one tool (audience), cover one step (scope) and last minutes, not hours.
 

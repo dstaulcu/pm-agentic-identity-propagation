@@ -1,0 +1,22 @@
+# Syncs component-labelled issues and builds the single-file site as a downloadable artifact.
+# Uses only the built-in GITHUB_TOKEN and `gh`, so it runs on GitHub Enterprise Server too.
+# To publish: deploy dist/ with whatever your host uses (GHES Pages, file share, internal web server).
+name: build-site
+on:
+  push: { branches: [main] }
+  issues: { types: [opened, edited, closed, reopened, labeled, unlabeled] }
+  schedule: [{ cron: '0 6 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read, issues: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest   # change to your self-hosted runner label on-prem
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/sync-issues.mjs
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+      - run: node scripts/build.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: dist/ }

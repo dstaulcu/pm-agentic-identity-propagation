@@ -1,0 +1,55 @@
+{
+  "_note": "'components' = ids from components.json that characterise the stage. 'need' = maturity each of the stage's components must reach for the stage to count as done; the first stage not done is where you are.",
+  "stages": [
+    {
+      "id": "shared-accounts",
+      "label": "Shared accounts",
+      "summary": "Agents reach systems with one shared account; logs can't say who asked.",
+      "components": []
+    },
+    {
+      "id": "users-known",
+      "label": "Users known",
+      "summary": "People sign in, and tools accept only tokens meant for them.",
+      "components": [
+        "oidc-sign-in",
+        "audience-validation",
+        "signing-keys"
+      ],
+      "need": 3
+    },
+    {
+      "id": "token-per-hop",
+      "label": "A token per hop",
+      "summary": "Agents exchange the user's token for a small, short-lived one for each tool.",
+      "components": [
+        "token-exchange",
+        "no-passthrough",
+        "short-lived-tokens"
+      ],
+      "need": 3
+    },
+    {
+      "id": "agents-named",
+      "label": "Agents named",
+      "summary": "Tokens and logs show the person and the agent, within the consent the person gave.",
+      "components": [
+        "agent-delegation",
+        "delegation-consent",
+        "subject-actor-audit"
+      ],
+      "need": 2
+    },
+    {
+      "id": "everywhere",
+      "label": "Everywhere",
+      "summary": "Apps with no OAuth, file shares and partner networks carry the same identity.",
+      "components": [
+        "front-door-proxy",
+        "file-share-gateway",
+        "identity-chaining"
+      ],
+      "need": 2
+    }
+  ]
+}
