@@ -14,7 +14,7 @@ then uses the share's own credential. Unmapped paths are denied by default.
 sequenceDiagram
     participant Agent as Research agent
     participant GW as File share gateway<br/>(policy enforcement)
-    participant Reg as Policy registry<br/>(DFS prefix -> groups)
+    participant Reg as Policy registry<br/>(DFS prefix to groups)
     participant Share as SMB share<br/>(one service credential)
     Agent->>GW: delegated token (sub = alice, act = research-agent)<br/>read \\corp\dfs\finance\q4.xlsx
     GW->>Reg: longest-prefix match on the path
